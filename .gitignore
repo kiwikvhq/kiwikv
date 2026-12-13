@@ -5,3 +5,4 @@ dist/
 # Personal deploy config (endpoint, bucket) and local secrets
 wrangler.local.jsonc
 .auth-token
+.encryption-key
