@@ -6,3 +6,4 @@ dist/
 wrangler.local.jsonc
 .auth-token
 .encryption-key
+.admin-token
