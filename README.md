@@ -1,5 +1,7 @@
 # 🥝 Kiwi
 
+[![CI](https://github.com/kiwikv-dev/kiwikv/actions/workflows/ci.yml/badge.svg)](https://github.com/kiwikv-dev/kiwikv/actions/workflows/ci.yml)
+
 **Key-value In Workers, Instantly.** A versioned key-value store that runs
 on Cloudflare: one Worker, one Durable Object class, and one bucket,
 either R2 or any S3-compatible service. There are no servers, peers or cluster.
@@ -11,10 +13,11 @@ can switch between them. It also stores encrypted values in the same
 AES-256-GCM layout.
 
 > [!NOTE]
-> **Status: early.** The test suite runs in Cloudflare's local runtime
-> against simulated R2 and a real MinIO server. Kiwi hasn't yet run in
-> real use on Cloudflare, AWS S3 or other providers. Try it on
-> non-critical data first.
+> **Status: early.** CI runs the test suite in Cloudflare's local runtime
+> against simulated R2 and a real S3-compatible server (Versity Gateway).
+> Kiwi has run on Cloudflare with an S3-compatible storage service, tested
+> with values from 1 KiB to 100 MiB, encrypted and not. It hasn't yet run on
+> R2 or AWS S3, or under sustained load. Try it on non-critical data first.
 
 ## How it works
 
@@ -434,7 +437,7 @@ pnpm run deploy
 echo "ALLOW_ANONYMOUS=true" > .dev.vars   # local only; .dev.vars is gitignored
 pnpm dev          # local worker with simulated R2 and Durable Objects
 pnpm test         # vitest in workerd; a second project runs with auth + encryption on
-pnpm test:s3      # the API and storage tests against a throwaway MinIO container
+pnpm test:s3      # the API and storage tests against a throwaway S3 server (Versity Gateway, in Docker or Podman)
 pnpm typecheck
 ```
 
