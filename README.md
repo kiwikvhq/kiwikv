@@ -1,6 +1,6 @@
 # 🥝 Kiwi
 
-[![CI](https://github.com/kiwikv-dev/kiwikv/actions/workflows/ci.yml/badge.svg)](https://github.com/kiwikv-dev/kiwikv/actions/workflows/ci.yml)
+[![CI](https://github.com/kiwikvhq/kiwikv/actions/workflows/ci.yml/badge.svg)](https://github.com/kiwikvhq/kiwikv/actions/workflows/ci.yml)
 
 **Key-value In Workers, Instantly.** A versioned key-value store that runs
 on Cloudflare: one Worker, one Durable Object class, and one bucket,
